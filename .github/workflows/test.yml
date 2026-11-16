@@ -30,7 +30,7 @@ jobs:
         uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2.40.0
         with:
           php-version: ${{ matrix.php }}
-          tools: composer:v2
+          tools: composer:2.11.2
       #          coverage: xdebug
 
       - name: Get composer cache directory
@@ -45,6 +45,9 @@ jobs:
           restore-keys: ${{ runner.os }}-composer-
 
       - name: Install Dependencies
+        # Test compatibility even when older dependencies have advisories.
+        env:
+          COMPOSER_POLICY_ADVISORIES_BLOCK: '0'
         run: composer update --no-interaction --prefer-dist
 
       - name: Run tests
